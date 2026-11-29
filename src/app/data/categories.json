@@ -2,70 +2,60 @@
   {
     "id": "cat-1",
     "name": "Wedding",
-    "slug": "wedding",
     "icon": "favorite",
     "displayOrder": 1
   },
   {
     "id": "cat-2",
     "name": "Rice Ceremony",
-    "slug": "rice-ceremony",
     "icon": "child_care",
     "displayOrder": 2
   },
   {
     "id": "cat-3",
     "name": "Birthday",
-    "slug": "birthday",
     "icon": "cake",
     "displayOrder": 3
   },
   {
     "id": "cat-4",
     "name": "Anniversary",
-    "slug": "anniversary",
     "icon": "celebration",
     "displayOrder": 4
   },
   {
     "id": "cat-5",
     "name": "Griha Pravesh",
-    "slug": "griha-pravesh",
     "icon": "home",
     "displayOrder": 5
   },
   {
     "id": "cat-6",
     "name": "Sacred Thread",
-    "slug": "sacred-thread",
     "icon": "auto_awesome",
     "displayOrder": 6
   },
   {
     "id": "cat-7",
     "name": "Pohela Boishakh",
-    "slug": "pohela-boishakh",
     "icon": "festival",
     "displayOrder": 7
   },
   {
     "id": "cat-8",
     "name": "Reception",
-    "slug": "reception",
     "icon": "military_tech",
     "displayOrder": 8
   },
   {
     "id": "cat-9",
     "name": "Cultural Event",
-    "slug": "theater_comedy",
     "icon": "theater_comedy",
     "displayOrder": 9
   },
   {
     "id": "cat-10",
     "name": "Others",
-    "slug": "others",
     "icon": "event",
     "displayOrder": 10
   }

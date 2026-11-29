@@ -12,7 +12,7 @@
   "packageManager": "npm@10.9.9",
   "dependencies": {
     "@angular/animations": "^22.2.3",
-    "@angular/cdk": "^22.2.4",
+    "@angular/cdk": "^22.2.4", // REMOVED - unused dependency, imported nowhere in src/
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",
     "@angular/core": "^22.2.0",

@@ -10,7 +10,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { CatalogueService } from '../../services/catalogue.service';
 import { WhatsAppService } from '../../services/whats-app.service';
-import { InvitationCard } from '../../models/invitation.model';
+import { InvitationCard, Category } from '../../models/invitation.model';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-enquiry',
@@ -35,6 +36,8 @@ export class EnquiryComponent implements OnInit {
   isSubmitted: boolean = false;
   whatsAppUrl: string = '';
   popupBlocked: boolean = false;
+  categories: Category[] = [];
+  categoryName: string = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -53,10 +56,20 @@ export class EnquiryComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Load categories to map categoryId -> category name
+    this.catalogueService.getCategories().subscribe((categories) => {
+      this.categories = categories;
+    });
+
     const cardId = this.route.snapshot.paramMap.get('cardId');
     if (cardId) {
       this.catalogueService.getCardById(cardId).subscribe((card) => {
         this.card = card;
+        // Look up the human-readable category name
+        if (card && this.categories.length > 0) {
+          const cat = this.categories.find((c) => c.id === card.categoryId);
+          this.categoryName = cat ? cat.name : card.categoryId;
+        }
       });
     }
   }
@@ -67,7 +80,7 @@ export class EnquiryComponent implements OnInit {
       const payload = {
         cardId: this.card.code,
         cardTitle: this.card.title,
-        category: this.card.categoryId,
+        category: this.categoryName,
         customerName: formValue.customerName,
         customerPhone: formValue.customerPhone,
         eventDate: formValue.eventDate,
