@@ -95,18 +95,6 @@
 .form-actions {
   margin-top: 24px;
   text-align: center;
-
-  .btn-submit {
-    padding: 12px 32px;
-    font-size: 1.1rem;
-    height: 56px;
-    border-radius: 28px;
-    background-color: $crimson-primary !important;
-
-    mat-icon {
-      margin-right: 8px;
-    }
-  }
 }
 
 .success-state {

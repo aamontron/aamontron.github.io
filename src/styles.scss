@@ -2,6 +2,51 @@
 @import '@angular/material/prebuilt-themes/rose-red.css';
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap');
 
+/* ========================================================================
+   BRAND THEME COLOR MAPPING - Standardized for Aamontron
+   Maps Material Design 3 color roles to Aamontron brand colors
+   ======================================================================== */
+:root {
+  /* ---- PRIMARY (Brand Primary = Crimson) ---- */
+  --mat-sys-primary: #8b0000;           /* Primary actions, buttons, links */
+  --mat-sys-on-primary: #ffffff;        /* Text on primary */
+  --mat-sys-primary-container: #ffd9e1; /* Primary container backgrounds */
+  --mat-sys-on-primary-container: #8f0045; /* Text on primary container */
+
+  /* ---- SECONDARY (Brand Accent = Gold) ---- */
+  --mat-sys-secondary: #d4af37;         /* Secondary actions, accent */
+  --mat-sys-on-secondary: #ffffff;      /* Text on secondary */
+  --mat-sys-secondary-container: #fff8e7; /* Secondary container */
+  --mat-sys-on-secondary-container: #5b3f46; /* Text on secondary container */
+
+  /* ---- TERTIARY (Brand Tertiary = Gold Light) ---- */
+  --mat-sys-tertiary: #f4e8c1;          /* Tertiary accents, highlights */
+  --mat-sys-on-tertiary: #2c2c2c;       /* Text on tertiary */
+  --mat-sys-tertiary-container: #fef9f0; /* Tertiary container */
+  --mat-sys-on-tertiary-container: #410000; /* Text on tertiary container */
+
+  /* ---- SURFACE (Brand Background = Ivory) ---- */
+  --mat-sys-surface: #faf9f5;           /* Main surface/card backgrounds */
+  --mat-sys-on-surface: #2c2c2c;        /* Primary text on surface */
+  --mat-sys-surface-variant: #f3dde1;   /* Variant surface */
+  --mat-sys-on-surface-variant: #514346; /* Text on surface variant */
+
+  /* ---- ERROR (Standard Material) ---- */
+  --mat-sys-error: #ba1a1a;             /* Error states */
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-error-container: #ffdad6;
+  --mat-sys-on-error-container: #93000a;
+
+  /* ---- OUTLINE (Brand Border) ---- */
+  --mat-sys-outline: #e5e0d8;           /* Borders, dividers */
+  --mat-sys-outline-variant: #e5e0d8;
+
+  /* ---- TEXT COLORS (Brand Typography) ---- */
+  --mat-sys-on-background: #2c2c2c;     /* Primary text (charcoal) */
+  --mat-sys-on-surface: #2c2c2c;        /* Primary text on surface */
+  --mat-sys-on-surface-variant: #666666; /* Secondary text (muted) */
+}
+
 /* Global typography using Angular Material's Roboto font */
 html, body {
   font-family: 'Roboto', 'Noto Sans Bengali', sans-serif;

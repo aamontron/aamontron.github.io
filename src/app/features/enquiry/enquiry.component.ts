@@ -8,6 +8,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { CatalogueService } from '../../services/catalogue.service';
 import { WhatsAppService } from '../../services/whats-app.service';
 import { InvitationCard, Category } from '../../models/invitation.model';
@@ -26,9 +28,11 @@ import { of } from 'rxjs';
     MatInputModule,
     MatCardModule,
     MatDividerModule,
+    MatDatepickerModule,
   ],
   templateUrl: './enquiry.component.html',
   styleUrl: './enquiry.component.scss',
+  providers: [provideNativeDateAdapter()],
 })
 export class EnquiryComponent implements OnInit {
   card?: InvitationCard;
@@ -44,7 +48,7 @@ export class EnquiryComponent implements OnInit {
     private router: Router,
     private fb: FormBuilder,
     private catalogueService: CatalogueService,
-    private whatsAppService: WhatsAppService
+    private whatsAppService: WhatsAppService,
   ) {
     this.enquiryForm = this.fb.group({
       customerName: ['', [Validators.required, Validators.minLength(2)]],
@@ -83,7 +87,10 @@ export class EnquiryComponent implements OnInit {
         category: this.categoryName,
         customerName: formValue.customerName,
         customerPhone: formValue.customerPhone,
-        eventDate: formValue.eventDate,
+        eventDate:
+          formValue.eventDate instanceof Date
+            ? formValue.eventDate.toDateString()
+            : formValue.eventDate,
         quantity: formValue.quantity,
         customNotes: formValue.customNotes,
       };

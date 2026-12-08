@@ -95,3 +95,55 @@ Avoid rewriting unrelated documents when nothing has changed.
 
 Read the docs. If the docs are silent or contradict each other, inspect the code, report the
 discrepancy, and ask before deciding.
+
+---
+
+## Skills and Resources
+
+### Available Skills
+
+| Skill | Purpose |
+|---|---|
+| `angular-material-help` | Angular Material patterns and best practices for this project |
+| `angular-developer` | General Angular component/service patterns |
+| `docs/README.md` | Documentation index and reading order |
+| `docs/TRD.md` | Technology stack, versions, architecture |
+
+### Invoking Skills
+
+```bash
+/skill angular-material-help
+/skill angular-developer
+```
+
+Or use the skill directly:
+```
+/skill angular-material-help
+```
+
+## Development Commands
+
+```bash
+# Install dependencies
+npm ci
+
+# Build for production
+npx ng build --configuration=production --base-href=/
+
+# Run development server
+ng serve
+
+# Run tests
+ng test
+
+# Check git status/diff
+git status
+git diff
+
+# Commit and push
+git add <files>
+git commit -m "message
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>"
+git push
+```

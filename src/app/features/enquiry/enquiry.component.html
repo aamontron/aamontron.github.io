@@ -19,26 +19,45 @@
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Your Name</mat-label>
         <input matInput formControlName="customerName" placeholder="e.g., Sumit Ray" required />
-        <mat-error *ngIf="enquiryForm.get('customerName')?.hasError('required')">Name is required</mat-error>
+        <mat-error *ngIf="enquiryForm.get('customerName')?.hasError('required')">
+          Name is required
+        </mat-error>
+        <mat-error *ngIf="enquiryForm.get('customerName')?.hasError('minlength')">
+          Name must be at least 2 characters
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Mobile Number (WhatsApp)</mat-label>
-        <input matInput formControlName="customerPhone" placeholder="e.g., 9830000000" required />
-        <mat-error *ngIf="enquiryForm.get('customerPhone')?.hasError('required')">Phone number is required</mat-error>
+        <input matInput type="tel" inputmode="numeric" placeholder="+91 74885 80857" formControlName="customerPhone" required />
+        <mat-error *ngIf="enquiryForm.get('customerPhone')?.hasError('required')">
+          Phone number is required
+        </mat-error>
+        <mat-error *ngIf="enquiryForm.get('customerPhone')?.hasError('pattern')">
+          Please enter a valid phone number (10-15 digits)
+        </mat-error>
       </mat-form-field>
 
       <div class="form-row">
         <mat-form-field appearance="outline" class="half-width">
           <mat-label>Approximate Event Date</mat-label>
-          <input matInput formControlName="eventDate" placeholder="e.g., 25th December 2024" required />
-          <mat-error>Date is required</mat-error>
+          <input matInput [matDatepicker]="picker" formControlName="eventDate" required />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="enquiryForm.get('eventDate')?.hasError('required')">
+            Date is required
+          </mat-error>
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="half-width">
           <mat-label>Card Quantity (pcs)</mat-label>
           <input matInput type="number" formControlName="quantity" min="10" required />
-          <mat-error>Minimum 10 pcs</mat-error>
+          <mat-error *ngIf="enquiryForm.get('quantity')?.hasError('required')">
+            Quantity is required
+          </mat-error>
+          <mat-error *ngIf="enquiryForm.get('quantity')?.hasError('min')">
+            Minimum 10 pcs
+          </mat-error>
         </mat-form-field>
       </div>
 
