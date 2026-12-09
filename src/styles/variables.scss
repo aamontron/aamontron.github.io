@@ -9,6 +9,25 @@ $muted-text: #666666;
 $border-color: #e5e0d8;
 $white: #ffffff;
 
+// Breakpoints (for SCSS media queries)
 $breakpoint-mobile: 576px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
+$breakpoint-wide: 1280px;
+$breakpoint-xlarge: 1440px;
+
+// Fluid Spacing Tokens (for CSS custom properties)
+// These use clamp() for responsive scaling
+$space-xs-min: 4px;
+$space-xs-max: 8px;
+$space-sm-min: 8px;
+$space-sm-max: 16px;
+$space-md-min: 16px;
+$space-md-max: 24px;
+$space-lg-min: 24px;
+$space-lg-max: 40px;
+$space-xl-min: 40px;
+$space-xl-max: 80px;
+
+// Container max-width
+$container-max-width: 1280px;

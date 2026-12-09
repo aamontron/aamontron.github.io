@@ -45,6 +45,22 @@
   --mat-sys-on-background: #2c2c2c;     /* Primary text (charcoal) */
   --mat-sys-on-surface: #2c2c2c;        /* Primary text on surface */
   --mat-sys-on-surface-variant: #666666; /* Secondary text (muted) */
+
+  /* ========================================================================
+     FLUID SPACING TOKENS - Responsive clamp() based spacing
+     ======================================================================== */
+  --space-xs: clamp(#{$space-xs-min}, 1vw, #{$space-xs-max});
+  --space-sm: clamp(#{$space-sm-min}, 1.5vw, #{$space-sm-max});
+  --space-md: clamp(#{$space-md-min}, 2vw, #{$space-md-max});
+  --space-lg: clamp(#{$space-lg-min}, 3vw, #{$space-lg-max});
+  --space-xl: clamp(#{$space-xl-min}, 5vw, #{$space-xl-max});
+
+  /* Breakpoints for CSS media queries */
+  --bp-mobile: #{$breakpoint-mobile};
+  --bp-tablet: #{$breakpoint-tablet};
+  --bp-desktop: #{$breakpoint-desktop};
+  --bp-wide: #{$breakpoint-wide};
+  --bp-xlarge: #{$breakpoint-xlarge};
 }
 
 /* Global typography using Angular Material's Roboto font */
@@ -57,7 +73,7 @@ html, body {
 /* Consistent container for all pages - dynamic side spacing based on screen resolution */
 .container {
   width: 100%;
-  max-width: 100%;
+  max-width: $container-max-width;
   padding: 0 clamp(20px, 3vw, 48px);
   box-sizing: border-box;
   margin: 0 auto;
@@ -65,12 +81,12 @@ html, body {
 
 .full-width {
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-xs);
 }
 
 .half-width {
-  width: calc(50% - 8px);
-  margin-bottom: 8px;
+  width: calc(50% - var(--space-xs));
+  margin-bottom: var(--space-xs);
 }
 
 @media (max-width: 600px) {
