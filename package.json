@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "npm run optimize:images && ng build",
+    "optimize:images": "node scripts/optimize-images.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -28,6 +29,7 @@
     "@angular/cli": "^22.2.4",
     "@angular/compiler-cli": "^22.2.0",
     "prettier": "^3.8.1",
+    "sharp": "^0.33.5",
     "typescript": "~6.0.2"
   }
 }

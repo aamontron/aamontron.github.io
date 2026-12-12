@@ -6,7 +6,11 @@
     </div>
 
     <div class="selected-card-summary" *ngIf="!isSubmitted">
-      <img [src]="card.imageUrl" [alt]="card.title" />
+      <img
+        [ngSrc]="card.imageUrl | optimizedUrl"
+        [alt]="card.title"
+        width="120" height="120"
+      />
       <div>
         <span class="code">{{ card.code }}</span>
         <h3>{{ card.title }}</h3>

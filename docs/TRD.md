@@ -202,10 +202,11 @@ brandName is declared but never read anywhere in the app — dead config.
 8. Build / test commands
 Command	Purpose	Verified?
 npm ci	Install from lockfile (CI)	yes — workflow step
-npx ng build --configuration=production --base-href=/	Production build → dist/aamontron-site/browser	yes — workflow step
+npm run build -- --configuration=production --base-href=/	Production build: optimize:images (sharp → WebP variants) + ng build → dist/aamontron-site/browser	yes — workflow step (2026-12-12)
+npm run optimize:images	Standalone image pipeline: public/assets/images/source → public/assets/images/optimized (WebP q80, 400/800/1200w; mtime-based incremental skip)	yes (2026-12-12)
 cp ./dist/.../index.html ./dist/.../404.html	SPA fallback	yes — workflow step
 ng serve	Dev server at localhost:4200	not run this session
-ng build (default)	Build with default config	not run this session
+ng build (default)	Build with default config — bypasses image optimization; use npm run build	not run this session
 ng test	Vitest unit tests	would run nothing — 0 spec files exist
 ng e2e	E2E — no framework configured	not applicable
 Local dist/ is stale. The checked-in build is from Oct 26 00:34, before the Material
@@ -220,7 +221,7 @@ Push to main → .github/workflows/deploy.yml runs.
 actions/checkout@v4
 actions/setup-node@v4 (Node 22, npm cache)
 npm ci
-npx ng build --configuration=production --base-href=/
+npm run build -- --configuration=production --base-href=/ (runs optimize:images + ng build)
 cp ./dist/aamontron-site/browser/index.html ./dist/aamontron-site/browser/404.html
 peaceiris/actions-gh-pages@v4 → gh-pages branch, publish_dir: ./dist/aamontron-site/browser, enable_jekyll: false
 9.2 Hosting model

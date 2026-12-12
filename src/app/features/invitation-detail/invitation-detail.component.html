@@ -7,7 +7,14 @@
     <!-- Gallery Section -->
     <div class="gallery-column">
       <div class="main-image-wrapper">
-        <img [src]="selectedImage" [alt]="card.title" class="main-image" />
+        <img
+      [ngSrc]="selectedImage | optimizedUrl"
+      [attr.srcset]="selectedImage | optimizedSrcset"
+      sizes="(max-width: 900px) 100vw, 50vw"
+      [alt]="card.title"
+      class="main-image"
+      width="800" height="600"
+    />
       </div>
       <div class="thumbnail-grid" *ngIf="card.gallery.length > 1">
         <div
@@ -16,7 +23,11 @@
           [class.active]="selectedImage === img"
           (click)="selectImage(img)"
         >
-          <img [src]="img" alt="Gallery thumbnail" />
+          <img
+      [ngSrc]="img | optimizedUrl"
+      [alt]="card.title"
+      width="120" height="90"
+    />
         </div>
       </div>
     </div>

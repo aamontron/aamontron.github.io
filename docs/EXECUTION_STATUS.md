@@ -3,7 +3,7 @@
 > **Audit date:** 2026-12-12
 > **Branch:** `main` tracking `origin/main`
 > **Latest commit:** `886571c` — "Refactor home component layout with Angular Material" (2026-12-09)
-> **Working tree:** layout fixes applied (SCSS deduplication, CSS Grid migration)
+> **Working tree:** image optimization pipeline + NgOptimizedImage integration complete (build verified)
 >
 > Statuses: `DONE` = implemented and verified in code · `PARTIAL` = partially implemented ·
 > `PLANNED` = described but not built · `BLOCKER` = cannot proceed without a decision ·
@@ -35,6 +35,9 @@
 | F-16 | README documents live site, repo, org, owner | `README.md` |
 | F-17 | Customer testimonial carousel on Home (before footer) | `src/app/features/testimonial/`, `src/app/data/testimonials.json` |
 | F-27 | Social media links (Facebook, Instagram) in footer | `src/app/app.html` |
+| F-28 | Build-time image optimization: sharp WebP pipeline (q80, 400/800/1200w variants), source/optimized folder segregation, mtime-based incremental skip, chained before `ng build` in `npm run build` and in deploy workflow | `scripts/optimize-images.js`, `package.json`, `.github/workflows/deploy.yml` |
+| F-29 | Actual product photos for cards 1–5 (replacing Unsplash placeholders) | `public/assets/images/source/cards/`, `src/app/data/invitations.json` |
+| F-30 | `NgOptimizedImage` on all content images (`ngSrc` + plain `srcset` with pre-generated variant paths; `ngSrcset` never used — static hosting); shared `optimizedUrl`/`optimizedSrcset` pipes; hero `priority` preload | `src/app/shared/pipes/optimized-url.pipe.ts`, home/catalogue/enquiry/invitation-detail templates |
 
 ### 1.2 PARTIAL
 
@@ -74,12 +77,13 @@
 
 ## 2. Tests actually executed
 
-**None.** This audit was documentation-only. No build, no `ng serve`, no `ng test`, and no
-runtime verification of any behaviour was performed. All statuses marked `DONE` above are
-verified by **reading source code**, not by running the application.
+**Build verification (2026-12-12):** `npm run build -- --configuration=production --base-href=/`
+executed locally with exit code 0. The image pipeline ran (first run generated 20 WebP variants;
+subsequent runs skipped all 20 via mtime caching). The exact CI command from
+`.github/workflows/deploy.yml` was reproduced. No `ng test` (0 spec files), no runtime browser
+verification of the deployed site.
 
-The live site at `https://aamontron.github.io/` is served from the GitHub Actions workflow's
-build, not from the stale local `dist/`.
+**Earlier audits (before 2026-12-12):** documentation-only, no build executed.
 
 ---
 
@@ -100,8 +104,9 @@ build, not from the stale local `dist/`.
 
 ## 4. Known issues
 
-1. **External image dependency.** All card imagery is live Unsplash URLs. No local copies, no
-   fallback. A broken/unreachable URL renders a broken-image icon.
+1. **Card-6 still uses Unsplash.** Cards 1–5 use local optimized WebP; card-6 (Golden Anniversary)
+   has no local source photo and falls back to the card-1 optimized image. Add a product photo for
+   card-6 to `public/assets/images/source/cards/` to fix.
 2. **No SEO metadata.** No description, OG, robots.txt, or sitemap. The site is discoverable only
    by its `<title>`.
 3. **Bengali logo has no loaded font.** Renders in the browser's default Bengali font.

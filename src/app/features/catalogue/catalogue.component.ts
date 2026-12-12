@@ -8,9 +8,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatChipsModule } from '@angular/material/chips';
+import { NgOptimizedImage } from '@angular/common';
 import { CatalogueService } from '../../services/catalogue.service';
 import { InvitationCard, Category } from '../../models/invitation.model';
 import { Observable } from 'rxjs';
+import { OptimizedUrlPipe, OptimizedSrcsetPipe } from '../../shared/pipes/optimized-url.pipe';
 
 @Component({
   selector: 'app-catalogue',
@@ -25,6 +27,9 @@ import { Observable } from 'rxjs';
     MatFormFieldModule,
     MatInputModule,
     MatChipsModule,
+    NgOptimizedImage,
+    OptimizedUrlPipe,
+    OptimizedSrcsetPipe,
   ],
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss',
@@ -37,7 +42,7 @@ export class CatalogueComponent implements OnInit {
 
   constructor(
     private catalogueService: CatalogueService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.categories$ = this.catalogueService.getCategories();
   }

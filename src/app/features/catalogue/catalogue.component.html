@@ -37,7 +37,13 @@
   <div class="cards-grid" *ngIf="cards.length > 0">
     <mat-card class="invitation-card" *ngFor="let card of cards">
       <div class="card-image-wrapper">
-        <img mat-card-image [src]="card.imageUrl" [alt]="card.title" />
+        <img
+        [ngSrc]="card.imageUrl | optimizedUrl"
+        [attr.srcset]="card.imageUrl | optimizedSrcset"
+        sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 25vw"
+        [alt]="card.title"
+        width="400" height="300"
+      />
         <span class="badge-tag" *ngIf="card.isNew">New</span>
         <span class="badge-tag featured" *ngIf="card.isFeatured && !card.isNew">Featured</span>
       </div>

@@ -10,9 +10,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { NgOptimizedImage } from '@angular/common';
 import { CatalogueService } from '../../services/catalogue.service';
 import { WhatsAppService } from '../../services/whats-app.service';
 import { InvitationCard, Category } from '../../models/invitation.model';
+import { OptimizedUrlPipe } from '../../shared/pipes/optimized-url.pipe';
 import { of } from 'rxjs';
 
 @Component({
@@ -29,6 +31,8 @@ import { of } from 'rxjs';
     MatCardModule,
     MatDividerModule,
     MatDatepickerModule,
+    NgOptimizedImage,
+    OptimizedUrlPipe,
   ],
   templateUrl: './enquiry.component.html',
   styleUrl: './enquiry.component.scss',
