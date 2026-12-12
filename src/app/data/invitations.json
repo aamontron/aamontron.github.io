@@ -6,10 +6,9 @@
     "categoryId": "cat-1",
     "tags": ["royal", "gold", "traditional", "wedding", "red"],
     "priceEstimate": "₹45 / card",
-    "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/images/cards/card-1-royal-wedding.jpeg",
     "gallery": [
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+      "/assets/images/cards/card-1-royal-wedding.jpeg"
     ],
     "isFeatured": true,
     "isNew": true,
@@ -24,9 +23,9 @@
     "categoryId": "cat-2",
     "tags": ["rice ceremony", "baby", "gold", "yellow", "traditional"],
     "priceEstimate": "₹35 / card",
-    "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/images/cards/card-2-rice-ceremony.jpeg",
     "gallery": [
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80"
+      "/assets/images/cards/card-2-rice-ceremony.jpeg"
     ],
     "isFeatured": true,
     "isNew": false,
@@ -41,9 +40,9 @@
     "categoryId": "cat-3",
     "tags": ["birthday", "floral", "elegant", "party"],
     "priceEstimate": "₹30 / card",
-    "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/images/cards/card-3-birthday.jpeg",
     "gallery": [
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+      "/assets/images/cards/card-3-birthday.jpeg"
     ],
     "isFeatured": true,
     "isNew": true,
@@ -58,9 +57,9 @@
     "categoryId": "cat-5",
     "tags": ["griha pravesh", "housewarming", "traditional", "mangalghat"],
     "priceEstimate": "₹40 / card",
-    "imageUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/images/cards/card-4-griha-pravesh.jpeg",
     "gallery": [
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+      "/assets/images/cards/card-4-griha-pravesh.jpeg"
     ],
     "isFeatured": false,
     "isNew": false,
@@ -75,9 +74,9 @@
     "categoryId": "cat-7",
     "tags": ["boishakh", "bengali new year", "red-white", "traditional"],
     "priceEstimate": "₹25 / card",
-    "imageUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/images/cards/card-5-pohela-boishakh.jpeg",
     "gallery": [
-      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80"
+      "/assets/images/cards/card-5-pohela-boishakh.jpeg"
     ],
     "isFeatured": true,
     "isNew": true,
