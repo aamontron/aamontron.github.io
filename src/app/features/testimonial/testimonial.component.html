@@ -24,10 +24,10 @@
       </button>
 
       <div class="testimonial-track"
-           [style.transform]="'translateX(-' + activeIndex() * (100 / totalSlides) + '%)'"
+           [style.transform]="getTrackTransform()"
            role="list"
            aria-live="polite">
-        <div class="testimonial-slide" *ngFor="let t of testimonials" role="listitem">
+        <div class="testimonial-slide" *ngFor="let t of testimonials; let idx = index" role="listitem">
           <mat-card class="testimonial-card">
             <mat-card-content>
               <mat-icon class="quote-mark">format_quote</mat-icon>
@@ -35,7 +35,7 @@
               <mat-divider></mat-divider>
               <div class="testimonial-author">
                 <div class="avatar" [attr.title]="t.authorName">
-                  {{ initials(t.authorName) }}
+                  <span class="initials">{{ initials(t.authorName) }}</span>
                 </div>
                 <div class="author-info">
                   <strong>{{ t.authorName }}</strong>

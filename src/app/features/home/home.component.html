@@ -1,28 +1,24 @@
 <!-- Hero Section -->
 <section class="hero-section" aria-labelledby="hero-title">
   <div class="container hero-container">
-    <mat-card class="hero-card" appearance="outlined">
-      <mat-card-content class="hero-content">
-        <div class="hero-text">
-          <span class="badge">Premium Bengali Invitation Cards</span>
-          <h1 id="hero-title">Make Your Special Days Beautiful with Elegant Invitations</h1>
-          <p>Weddings, rice ceremonies, birthdays, or housewarmings — we have a vast collection of traditional and modern digital cards for every occasion. Order easily via WhatsApp.</p>
-          <div class="hero-actions">
-            <a mat-flat-button color="primary" routerLink="/catalogue">
-              <mat-icon>grid_view</mat-icon> View Catalogue
-            </a>
-            <a mat-stroked-button routerLink="/catalogue">
-              <mat-icon>chat</mat-icon> WhatsApp Enquiry
-            </a>
-          </div>
-        </div>
-        <div class="hero-banner-image">
-          <div class="card-stack-preview">
-            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Wedding Card Preview" />
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
+    <div class="hero-text">
+      <span class="badge">Premium Bengali Invitation Cards</span>
+      <h1 id="hero-title">Make Your Special Days Beautiful with Elegant Invitations</h1>
+      <p>Weddings, rice ceremonies, birthdays, or housewarmings — we have a vast collection of traditional and modern digital cards for every occasion. Order easily via WhatsApp.</p>
+      <div class="hero-actions">
+        <a mat-flat-button color="primary" routerLink="/catalogue">
+          <mat-icon>grid_view</mat-icon> View Catalogue
+        </a>
+        <a mat-stroked-button routerLink="/catalogue">
+          <mat-icon>chat</mat-icon> WhatsApp Enquiry
+        </a>
+      </div>
+    </div>
+    <div class="hero-banner-image">
+      <div class="card-stack-preview">
+        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Wedding Card Preview" />
+      </div>
+    </div>
   </div>
 </section>
 
@@ -35,56 +31,46 @@
     <p>Choose your preferred occasion</p>
   </div>
 
-  <mat-grid-list [cols]="gridCols$ | async" [rowHeight]="'auto'" [gutterSize]="gutterSize">
-    <mat-grid-tile *ngFor="let cat of categories$ | async">
-      <a [routerLink]="['/catalogue']" [queryParams]="{category: cat.id}" matRipple class="category-card">
-        <mat-card appearance="outlined">
-          <mat-card-content>
-            <mat-icon class="cat-icon">{{ cat.icon }}</mat-icon>
-            <h3>{{ cat.name }}</h3>
-          </mat-card-content>
-        </mat-card>
-      </a>
-    </mat-grid-tile>
-  </mat-grid-list>
+  <div class="categories-grid">
+    <a *ngFor="let cat of categories$ | async" [routerLink]="['/catalogue']" [queryParams]="{category: cat.id}" class="category-card">
+      <mat-icon class="cat-icon">{{ cat.icon }}</mat-icon>
+      <h3>{{ cat.name }}</h3>
+    </a>
+  </div>
 </section>
 
 <mat-divider class="section-divider"></mat-divider>
 
 <!-- Featured Cards Section -->
-<section class="featured-wrapper" aria-labelledby="featured-title">
-  <div class="container section">
+<section class="featured-section" aria-labelledby="featured-title">
+  <div class="container">
     <div class="section-header">
       <h2 id="featured-title">Featured & Premium Designs</h2>
       <p>Most popular and newly designed cards</p>
     </div>
 
-    <mat-grid-list [cols]="gridCols$ | async" [rowHeight]="'auto'" [gutterSize]="gutterSize">
-      <mat-grid-tile *ngFor="let card of featuredCards$ | async">
-        <mat-card class="invitation-card" appearance="outlined">
-          <div class="card-image-wrapper">
-            <img mat-card-image [src]="card.imageUrl" [alt]="card.title" />
-            <mat-chip-set>
-              <mat-chip *ngIf="card.isNew" color="primary">New</mat-chip>
-              <mat-chip *ngIf="card.isFeatured && !card.isNew" color="accent">Featured</mat-chip>
-            </mat-chip-set>
-          </div>
-          <mat-card-content class="card-body">
-            <span class="card-code">{{ card.code }}</span>
-            <h3>{{ card.title }}</h3>
-            <p class="price">{{ card.priceEstimate }}</p>
-          </mat-card-content>
-          <mat-card-actions class="card-footer">
-            <a mat-button color="primary" [routerLink]="['/card', card.id]">
-              <mat-icon>visibility</mat-icon> View Details
-            </a>
-            <a mat-flat-button color="accent" [routerLink]="['/enquiry', card.id]">
-              <mat-icon>chat</mat-icon> Enquire
-            </a>
-          </mat-card-actions>
-        </mat-card>
-      </mat-grid-tile>
-    </mat-grid-list>
+    <div class="cards-grid">
+      <mat-card class="invitation-card" *ngFor="let card of featuredCards$ | async">
+        <div class="card-image-wrapper">
+          <img mat-card-image [src]="card.imageUrl" [alt]="card.title" />
+          <span class="badge-tag" *ngIf="card.isNew">New</span>
+          <span class="badge-tag featured" *ngIf="card.isFeatured && !card.isNew">Featured</span>
+        </div>
+        <mat-card-content class="card-body">
+          <span class="card-code">{{ card.code }}</span>
+          <h3>{{ card.title }}</h3>
+          <p class="price">{{ card.priceEstimate }}</p>
+        </mat-card-content>
+        <mat-card-actions class="card-footer">
+          <a mat-button color="primary" [routerLink]="['/card', card.id]">
+            <mat-icon>visibility</mat-icon> View Details
+          </a>
+          <a mat-flat-button color="accent" [routerLink]="['/enquiry', card.id]">
+            <mat-icon>chat</mat-icon> Enquire
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    </div>
 
     <div class="center-action">
       <a mat-flat-button color="primary" routerLink="/catalogue">
@@ -97,15 +83,15 @@
 <mat-divider class="section-divider"></mat-divider>
 
 <!-- How it works section -->
-<section class="container section workflow-section" aria-labelledby="workflow-title">
-  <mat-divider class="section-divider-top"></mat-divider>
-  <div class="section-header">
-    <h2 id="workflow-title">How to Order or Enquire?</h2>
-    <p>Create your desired invitation card in just 4 easy steps</p>
-  </div>
+<section class="workflow-section" aria-labelledby="workflow-title">
+  <div class="container">
+    <mat-divider class="section-divider-top"></mat-divider>
+    <div class="section-header">
+      <h2 id="workflow-title">How to Order or Enquire?</h2>
+      <p>Create your desired invitation card in just 4 easy steps</p>
+    </div>
 
-  <mat-grid-list [cols]="gridCols$ | async" [rowHeight]="'auto'" [gutterSize]="gutterSize">
-    <mat-grid-tile>
+    <div class="steps-grid">
       <mat-card appearance="outlined" class="step-card">
         <mat-card-content>
           <div class="step-number">1</div>
@@ -113,8 +99,6 @@
           <p>Select your preferred card design and code from the catalogue.</p>
         </mat-card-content>
       </mat-card>
-    </mat-grid-tile>
-    <mat-grid-tile>
       <mat-card appearance="outlined" class="step-card">
         <mat-card-content>
           <div class="step-number">2</div>
@@ -122,8 +106,6 @@
           <p>Enter the event date, name, and required quantity through the form.</p>
         </mat-card-content>
       </mat-card>
-    </mat-grid-tile>
-    <mat-grid-tile>
       <mat-card appearance="outlined" class="step-card">
         <mat-card-content>
           <div class="step-number">3</div>
@@ -131,8 +113,6 @@
           <p>Press the button and a WhatsApp message will be automatically created.</p>
         </mat-card-content>
       </mat-card>
-    </mat-grid-tile>
-    <mat-grid-tile>
       <mat-card appearance="outlined" class="step-card">
         <mat-card-content>
           <div class="step-number">4</div>
@@ -140,9 +120,9 @@
           <p>Our team will contact you to finalize the print.</p>
         </mat-card-content>
       </mat-card>
-    </mat-grid-tile>
-  </mat-grid-list>
-  <mat-divider class="section-divider-bottom"></mat-divider>
+    </div>
+    <mat-divider class="section-divider-bottom"></mat-divider>
+  </div>
 </section>
 
 <mat-divider class="section-divider"></mat-divider>

@@ -131,6 +131,11 @@
   flex-shrink: 0;
 }
 
+.initials {
+  display: block;
+  line-height: 1;
+}
+
 .author-info {
   display: flex;
   flex-direction: column;

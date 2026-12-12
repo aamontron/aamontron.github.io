@@ -23,11 +23,11 @@ export class BreakpointService {
   constructor(private breakpointObserver: BreakpointObserver) {
     this.gridCols$ = this.breakpointObserver
       .observe([
-        Breakpoints.XSmall,    // < 600px
-        Breakpoints.Small,     // 600px - 959px
-        Breakpoints.Medium,    // 960px - 1279px
-        Breakpoints.Large,     // 1280px - 1919px
-        Breakpoints.XLarge,    // >= 1920px
+        Breakpoints.XSmall, // < 600px
+        Breakpoints.Small, // 600px - 959px
+        Breakpoints.Medium, // 960px - 1279px
+        Breakpoints.Large, // 1280px - 1919px
+        Breakpoints.XLarge, // >= 1920px
       ])
       .pipe(
         map((result) => {
@@ -46,19 +46,27 @@ export class BreakpointService {
           return 5; // >= 1920px
         }),
         distinctUntilChanged(),
-        shareReplay(1)
+        shareReplay(1),
       );
 
-    this.isMobile$ = this.breakpointObserver
-      .observe(Breakpoints.XSmall)
-      .pipe(map((r) => r.matches), distinctUntilChanged(), shareReplay(1));
+    this.isMobile$ = this.breakpointObserver.observe(Breakpoints.XSmall).pipe(
+      map((r) => r.matches),
+      distinctUntilChanged(),
+      shareReplay(1),
+    );
 
-    this.isTablet$ = this.breakpointObserver
-      .observe(Breakpoints.Small)
-      .pipe(map((r) => r.matches), distinctUntilChanged(), shareReplay(1));
+    this.isTablet$ = this.breakpointObserver.observe(Breakpoints.Small).pipe(
+      map((r) => r.matches),
+      distinctUntilChanged(),
+      shareReplay(1),
+    );
 
     this.isDesktop$ = this.breakpointObserver
       .observe([Breakpoints.Medium, Breakpoints.Large, Breakpoints.XLarge])
-      .pipe(map((r) => r.matches), distinctUntilChanged(), shareReplay(1));
+      .pipe(
+        map((r) => r.matches),
+        distinctUntilChanged(),
+        shareReplay(1),
+      );
   }
 }

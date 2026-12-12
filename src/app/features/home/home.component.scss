@@ -17,22 +17,71 @@
     }
   }
 
-  .hero-card {
-    background: transparent;
-    box-shadow: none;
-    border: none;
+  .hero-text {
+    .badge {
+      display: inline-block;
+      background-color: $gold-light;
+      color: $crimson-dark;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
 
-    .hero-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-lg);
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: $crimson-dark;
+      line-height: 1.3;
+      margin-bottom: var(--space-md);
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: $muted-text;
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+
+    @media (max-width: 900px) {
+      justify-content: center;
+    }
+
+    @media (max-width: 500px) {
+      flex-direction: column;
       align-items: center;
-      padding: var(--space-lg);
+    }
+  }
 
-      @media (max-width: 900px) {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: var(--space-md);
+  .hero-banner-image {
+    display: flex;
+    justify-content: center;
+
+    .card-stack-preview {
+      aspect-ratio: 3 / 4;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15);
+      overflow: hidden;
+      border: 6px solid $white;
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: rotate(0deg);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     }
   }
@@ -62,162 +111,198 @@
   padding-bottom: var(--space-xl);
 }
 
-.category-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-md);
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(139, 0, 0, 0.08);
-  }
-
-  mat-card {
+  .category-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
     background: $white;
+    padding: var(--space-lg) var(--space-md);
+    border-radius: 12px;
+    text-align: center;
     border: 1px solid $border-color;
-    transition: border-color 0.2s ease;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 
     &:hover {
+      transform: translateY(-4px);
       border-color: $gold-accent;
+      box-shadow: 0 8px 24px rgba(139, 0, 0, 0.08);
+
+      .cat-icon {
+        color: $crimson-primary;
+        transform: scale(1.1);
+      }
     }
 
-    mat-card-content {
-      padding: var(--space-lg) var(--space-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-sm);
+    .cat-icon {
+      font-size: 2.5rem;
+      height: 2.5rem;
+      width: 2.5rem;
+      color: $gold-accent;
+      margin-bottom: var(--space-sm);
+      transition: transform 0.2s;
     }
-  }
 
-  .cat-icon {
-    font-size: 2.5rem;
-    height: 2.5rem;
-    width: 2.5rem;
-    color: $gold-accent;
-    transition: transform 0.2s ease, color 0.2s ease;
-  }
-
-  h3 {
-    font-size: 1.1rem;
-    color: $charcoal-text;
-    margin: 0;
+    h3 {
+      font-size: 1.1rem;
+      color: $charcoal-text;
+      margin: 0;
+    }
   }
 }
 
-.featured-wrapper {
+.featured-section {
   background-color: #f3efe6;
   border-top: 1px solid $border-color;
   border-bottom: 1px solid $border-color;
   padding: var(--space-xl) 0;
-}
 
-.invitation-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid $border-color;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: $crimson-dark;
+      margin-bottom: var(--space-xs);
+    }
+
+    p {
+      color: $muted-text;
+      font-size: 1rem;
+    }
   }
 
-  .card-image-wrapper {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-lg);
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    &:hover img {
-      transform: scale(1.05);
-    }
-
-    mat-chip-set {
-      position: absolute;
-      top: var(--space-sm);
-      right: var(--space-sm);
+    .invitation-card {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid $border-color;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .card-image-wrapper {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s ease;
+        }
+
+        &:hover img {
+          transform: scale(1.05);
+        }
+
+        .badge-tag {
+          position: absolute;
+          top: var(--space-sm);
+          right: var(--space-sm);
+          background-color: $crimson-primary;
+          color: $white;
+          padding: 4px 10px;
+          border-radius: 4px;
+          font-size: 0.75rem;
+          font-weight: 600;
+
+          &.featured {
+            background-color: $gold-accent;
+            color: $charcoal-text;
+          }
+        }
+      }
+
+      .card-body {
+        padding: var(--space-md);
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+
+        .card-code {
+          font-size: 0.75rem;
+          color: $muted-text;
+          text-transform: uppercase;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+        }
+
+        h3 {
+          font-size: 1.15rem;
+          color: $charcoal-text;
+          margin: var(--space-xs) 0 var(--space-sm);
+          line-height: 1.3;
+        }
+
+        .price {
+          font-size: 1.05rem;
+          font-weight: 700;
+          color: $crimson-primary;
+          margin-top: auto;
+        }
+      }
+
+      .card-footer {
+        padding: var(--space-sm) var(--space-md);
+        border-top: 1px solid $border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        a {
+          font-size: 0.85rem;
+          font-weight: 600;
+        }
+      }
     }
   }
 
-  .card-body {
-    padding: var(--space-md);
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-
-    .card-code {
-      font-size: 0.75rem;
-      color: $muted-text;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    h3 {
-      font-size: 1.15rem;
-      color: $charcoal-text;
-      margin: var(--space-xs) 0 var(--space-sm);
-      line-height: 1.3;
-    }
-
-    .price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: $crimson-primary;
-      margin-top: auto;
-    }
-  }
-
-  .card-footer {
-    padding: var(--space-sm) var(--space-md);
-    border-top: 1px solid $border-color;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    a {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    a[mat-flat-button] {
-      // Let Material handle colors via color="accent"
-    }
-  }
-}
-
-.center-action {
-  text-align: center;
-  margin-top: var(--space-lg);
-
-  a[mat-flat-button] {
-    // Let Material handle colors via color="primary"
+  .center-action {
+    text-align: center;
+    margin-top: var(--space-lg);
   }
 }
 
 .workflow-section {
-  background: transparent;
   padding: var(--space-xl) var(--space-md);
   margin: var(--space-xl) 0;
+  background: transparent;
   border-radius: 0;
   border: none;
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: $crimson-dark;
+      margin-bottom: var(--space-xs);
+    }
+
+    p {
+      color: $muted-text;
+      font-size: 1rem;
+    }
+  }
 
   .section-divider-top,
   .section-divider-bottom {
@@ -227,14 +312,25 @@
   }
 
   .steps-grid {
-    // Handled by mat-grid-list
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
   }
 }
 
 .step-card {
   text-align: center;
-  height: 100%;
   padding: var(--space-lg) var(--space-md);
+  background: $white;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(139, 0, 0, 0.08);
+  }
 
   mat-card-content {
     display: flex;
@@ -254,14 +350,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    margin: 0 auto var(--space-md);
     flex-shrink: 0;
   }
 
   h3 {
     font-size: 1.1rem;
     color: $charcoal-text;
-    margin: 0;
+    margin: 0 0 var(--space-xs);
   }
 
   p {
@@ -287,214 +383,6 @@
   border-color: $border-color;
 }
 
-.section-header {
-  margin-bottom: var(--space-lg);
-  text-align: center;
-
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: $crimson-dark;
-    margin-bottom: var(--space-xs);
-  }
-
-  p {
-    color: $muted-text;
-    font-size: 1rem;
-  }
-}
-
-.badge {
-  display: inline-block;
-  background-color: $gold-light;
-  color: $crimson-dark;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: var(--space-sm);
-}
-
-.hero-actions {
-  display: flex;
-  gap: var(--space-sm);
-  flex-wrap: wrap;
-
-  @media (max-width: 900px) {
-    justify-content: center;
-  }
-
-  @media (max-width: 500px) {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-.hero-actions a {
-  // Let Material handle button sizing and colors
-}
-
-.card-stack-preview {
-  aspect-ratio: 3 / 4;
-  max-width: 100%;
-  border-radius: 12px;
-  box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15);
-  overflow: hidden;
-  border: 6px solid $white;
-  transform: rotate(2deg);
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: rotate(0deg);
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.hero-card {
-  background: transparent;
-  box-shadow: none;
-  border: none;
-
-  .hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-lg);
-    align-items: center;
-    padding: var(--space-lg);
-
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-      text-align: center;
-      padding: var(--space-md);
-    }
-  }
-}
-
-.hero-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
-  align-items: center;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-}
-
-.hero-section {
-  background: linear-gradient(135deg, #fff5f5 0%, #fffbf0 100%);
-  padding: var(--space-xl) 0;
-  border-bottom: 1px solid $border-color;
-}
-
-.hero-banner-image {
-  display: flex;
-  justify-content: center;
-}
-
-.hero-text {
-  .badge {
-    display: inline-block;
-    background-color: $gold-light;
-    color: $crimson-dark;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: var(--space-sm);
-  }
-
-  h1 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    font-weight: 700;
-    color: $crimson-dark;
-    line-height: 1.3;
-    margin-bottom: var(--space-md);
-  }
-
-  p {
-    font-size: 1.05rem;
-    color: $muted-text;
-    margin-bottom: var(--space-lg);
-    line-height: 1.6;
-  }
-}
-
-.featured-wrapper {
-  background-color: #f3efe6;
-  border-top: 1px solid $border-color;
-  border-bottom: 1px solid $border-color;
-  padding: var(--space-xl) 0;
-}
-
-.center-action {
-  text-align: center;
-  margin-top: var(--space-lg);
-}
-
-.section-divider {
-  margin: var(--space-xl) auto;
-  width: 100%;
-  max-width: 1200px;
-  border-color: $border-color;
-}
-
-.section-divider-top,
-.section-divider-bottom {
-  margin: var(--space-lg) auto;
-  width: 100%;
-  max-width: 800px;
-  border-color: $border-color;
-}
-
-/* MatGridList tile styles */
-mat-grid-tile {
-  display: flex;
-  justify-content: center;
-}
-
-mat-grid-tile > * {
-  width: 100%;
-  max-width: 100%;
-}
-
-/* Category card specific */
-.category-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  width: 100%;
-  height: 100%;
-}
-
-/* Invitation card in grid */
-.invitation-card {
-  width: 100%;
-  height: 100%;
-}
-
-/* Step card in grid */
-.step-card {
-  width: 100%;
-  height: 100%;
-}
-
-/* MatChip badge positioning */
-mat-chip-set {
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  z-index: 2;
-}
-
 /* Responsive adjustments */
 @media (max-width: 600px) {
   .hero-section {
@@ -505,18 +393,36 @@ mat-chip-set {
     padding: var(--space-lg) 0;
   }
 
-  .featured-wrapper {
+  .featured-section {
     padding: var(--space-lg) 0;
   }
 
   .workflow-section {
     padding: var(--space-lg) var(--space-sm);
   }
+
+  .categories-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {
-  .hero-content {
-    padding: var(--space-md);
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-banner-image {
+    order: -1;
   }
 }
 
