@@ -26,43 +26,96 @@
   <router-outlet></router-outlet>
 </main>
 
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-col">
-      <h3>Aamontron</h3>
-      <p>A curated collection of traditional and modern invitation cards to make every special moment of your life more beautiful.</p>
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+      <mat-card class="footer-brand" appearance="outlined">
+        <mat-card-content>
+          <div class="brand-section">
+            <div class="brand-logo">
+              <span class="logo-bengali">আমন্ত্রণ</span>
+              <span class="logo-english">Aamontron</span>
+            </div>
+            <p class="brand-tagline">
+              A curated collection of traditional and modern invitation cards to make every special moment of your life more beautiful.
+            </p>
+            <div class="social-links" role="list" aria-label="Social media links">
+              <a
+                href="https://www.facebook.com/riyaann1701"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Follow us on Facebook"
+                matTooltip="Follow us on Facebook"
+                matTooltipPosition="above"
+              >
+                <mat-icon aria-hidden="true">facebook</mat-icon>
+                <span class="sr-only">Facebook</span>
+              </a>
+              <a
+                href="https://www.instagram.com/aamontron"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Follow us on Instagram"
+                matTooltip="Follow us on Instagram"
+                matTooltipPosition="above"
+              >
+                <mat-icon aria-hidden="true">camera</mat-icon>
+                <span class="sr-only">Instagram</span>
+              </a>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Links -->
+      <mat-card class="footer-links" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Quick Links</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <nav aria-label="Footer navigation">
+            <ul class="footer-nav-list">
+              <li><a routerLink="/" class="footer-nav-link">Home</a></li>
+              <li><a routerLink="/catalogue" class="footer-nav-link">All Cards Catalogue</a></li>
+            </ul>
+          </nav>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Contact Info -->
+      <mat-card class="footer-contact" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Contact Us</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <address class="contact-list">
+            <div class="contact-item">
+              <mat-icon aria-hidden="true">phone</mat-icon>
+              <a href="tel:+917488580857" class="contact-link">+91 74885 80857</a>
+            </div>
+            <div class="contact-item">
+              <mat-icon aria-hidden="true">email</mat-icon>
+              <a href="mailto:hello@aamontron.in" class="contact-link">hello@aamontron.in</a>
+            </div>
+            <div class="contact-item">
+              <mat-icon aria-hidden="true">location_on</mat-icon>
+              <span class="contact-text">Kolkata, West Bengal, India</span>
+            </div>
+          </address>
+        </mat-card-content>
+      </mat-card>
     </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a routerLink="/">Home</a></li>
-        <li><a routerLink="/catalogue">All Cards Catalogue</a></li>
-      </ul>
+
+    <!-- Footer Divider -->
+    <mat-divider class="footer-divider"></mat-divider>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p class="copyright">&copy; {{ currentYear }} Aamontron. All rights reserved.</p>
+      <p class="publisher">Published on GitHub Pages</p>
     </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <p><mat-icon>phone</mat-icon> +91 74885 80857</p>
-      <p><mat-icon>email</mat-icon> hello@aamontron.in</p>
-      <p><mat-icon>location_on</mat-icon> Kolkata, West Bengal, India</p>
-    </div>
-    <div class="footer-col">
-      <h4>Follow Us</h4>
-      <ul class="social-links">
-        <li>
-          <a href="https://www.facebook.com/riyaann1701" target="_blank" rel="noopener noreferrer">
-            <mat-icon>facebook</mat-icon> Facebook
-          </a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/aamontron" target="_blank" rel="noopener noreferrer">
-            <mat-icon>camera</mat-icon> Instagram
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-  <mat-divider></mat-divider>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Aamontron. All rights reserved. Published on GitHub Pages.</p>
   </div>
 </footer>
