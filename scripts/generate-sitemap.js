@@ -41,9 +41,21 @@ async function readJsonFile(filePath) {
   }
 }
 
+/**
+ * Escape XML special characters
+ */
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 function generateUrlEntry(route, lastmod = BUILD_TIME) {
   return `  <url>
-    <loc>${BASE_URL}${route.url}</loc>
+    <loc>${escapeXml(BASE_URL + route.url)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
@@ -57,8 +69,8 @@ function generateImageEntry(imageUrl, title) {
 
   return `
     <image:image>
-      <image:loc>${absoluteImageUrl}</image:loc>
-      <image:title>${title}</image:title>
+      <image:loc>${escapeXml(absoluteImageUrl)}</image:loc>
+      <image:title>${escapeXml(title)}</image:title>
     </image:image>`;
 }
 
