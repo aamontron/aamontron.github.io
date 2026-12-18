@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import { CatalogueService } from '../../services/catalogue.service';
 import { InvitationCard, Category } from '../../models/invitation.model';
 import { Observable } from 'rxjs';
 import { OptimizedUrlPipe, OptimizedSrcsetPipe } from '../../shared/pipes/optimized-url.pipe';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-catalogue',
@@ -40,10 +41,11 @@ export class CatalogueComponent implements OnInit {
   selectedCategoryId: string = 'all';
   searchTerm: string = '';
 
-  constructor(
-    private catalogueService: CatalogueService,
-    private route: ActivatedRoute,
-  ) {
+  private readonly seoService = inject(SeoService);
+  private readonly catalogueService = inject(CatalogueService);
+  private readonly route = inject(ActivatedRoute);
+
+  constructor() {
     this.categories$ = this.catalogueService.getCategories();
   }
 
@@ -70,6 +72,19 @@ export class CatalogueComponent implements OnInit {
       .filterCards(this.selectedCategoryId, this.searchTerm)
       .subscribe((cards) => {
         this.cards = cards;
+
+        // Set SEO meta tags based on current filter
+        let category: Category | undefined;
+        if (this.selectedCategoryId !== 'all') {
+          this.catalogueService.getCategoryById(this.selectedCategoryId).subscribe((cat) => {
+            category = cat;
+            this.seoService.setCatalogueMeta(category, this.searchTerm || undefined);
+            this.seoService.injectCatalogueSchema(cards, category?.name);
+          });
+        } else {
+          this.seoService.setCatalogueMeta(undefined, this.searchTerm || undefined);
+          this.seoService.injectCatalogueSchema(cards);
+        }
       });
   }
 }

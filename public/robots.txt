@@ -1,3 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /enquiry/
+Disallow: /assets/
 Sitemap: https://aamontron.github.io/sitemap.xml
+Crawl-delay: 10
+Host: https://aamontron.github.io

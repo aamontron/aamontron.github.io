@@ -29,6 +29,10 @@ export class CatalogueService {
     return of(this.invitations.find((card) => card.id === id));
   }
 
+  getCategoryById(id: string): Observable<Category | undefined> {
+    return of(this.categories.find((cat) => cat.id === id));
+  }
+
   filterCards(categoryId?: string, searchTerm?: string): Observable<InvitationCard[]> {
     let result = this.invitations;
 
@@ -42,7 +46,7 @@ export class CatalogueService {
         (card) =>
           card.title.toLowerCase().includes(term) ||
           card.code.toLowerCase().includes(term) ||
-          card.tags.some((tag) => tag.toLowerCase().includes(term))
+          card.tags.some((tag) => tag.toLowerCase().includes(term)),
       );
     }
 

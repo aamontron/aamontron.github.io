@@ -1,9 +1,9 @@
 # EXECUTION_STATUS — Aamontron (আমন্ত্রণ)
 
-> **Audit date:** 2026-12-12
+> **Audit date:** 2026-12-18
 > **Branch:** `main` tracking `origin/main`
 > **Latest commit:** `886571c` — "Refactor home component layout with Angular Material" (2026-12-09)
-> **Working tree:** image optimization pipeline + NgOptimizedImage integration complete (build verified)
+> **Working tree:** SEO optimization (Phases 1-2) + image optimization pipeline + NgOptimizedImage integration complete (build verified)
 >
 > Statuses: `DONE` = implemented and verified in code · `PARTIAL` = partially implemented ·
 > `PLANNED` = described but not built · `BLOCKER` = cannot proceed without a decision ·
@@ -38,25 +38,30 @@
 | F-28 | Build-time image optimization: sharp WebP pipeline (q80, 400/800/1200w variants), source/optimized folder segregation, mtime-based incremental skip, chained before `ng build` in `npm run build` and in deploy workflow | `scripts/optimize-images.js`, `package.json`, `.github/workflows/deploy.yml` |
 | F-29 | Actual product photos for cards 1–5 (replacing Unsplash placeholders) | `public/assets/images/source/cards/`, `src/app/data/invitations.json` |
 | F-30 | `NgOptimizedImage` on all content images (`ngSrc` + plain `srcset` with pre-generated variant paths; `ngSrcset` never used — static hosting); shared `optimizedUrl`/`optimizedSrcset` pipes; hero `priority` preload | `src/app/shared/pipes/optimized-url.pipe.ts`, home/catalogue/enquiry/invitation-detail templates |
+| F-31 | **SEO: Dynamic meta tags service** (`SeoService`) with per-page title, description, OG, Twitter Cards, canonical, robots | `src/app/core/services/seo.service.ts`, all page components |
+| F-32 | **SEO: JSON-LD structured data** — Organization, WebSite, LocalBusiness (home); Product + BreadcrumbList (card detail); ItemList (catalogue); HowTo (home) | `src/app/core/services/seo.service.ts`, component `ngOnInit()` |
+| F-33 | **SEO: Build-time sitemap generation** with 9 URLs (3 static + 6 card detail) + image sitemap entries, dynamic `lastmod` | `scripts/generate-sitemap.js`, `public/sitemap.xml`, `package.json` |
+| F-34 | **SEO: Enhanced robots.txt** with explicit allow/disallow, crawl-delay, host directive | `public/robots.txt` |
+| F-35 | **SEO: Performance hints in index.html** — preconnect, dns-prefetch, font-display:swap, speculation rules, canonical fallback | `src/index.html` |
+| F-36 | **SEO: Bengali font loading** via Google Fonts with preload and font-display:swap | `src/index.html` |
 
 ### 1.2 PARTIAL
 
 | ID | Feature | What's missing |
 |---|---|---|
 | F-17 | Accessibility (NFR-05) | Semantic HTML and `mat-label`/`mat-error` present, but **no accessibility audit performed**. Keyboard-only flow, screen-reader output, and colour-contrast ratios are `UNVERIFIED` |
-| F-18 | Bengali font support | `app.scss` and `enquiry.component.scss` declare `'Noto Sans Bengali'`, but `index.html` loads **only Material Icons**. The Bengali logo renders in the browser's default Bengali font |
+| F-18 | Bengali font support | **RESOLVED** — Noto Sans Bengali now loaded via Google Fonts in `index.html` with preload and `font-display:swap` |
 | F-19 | `titleEnglish` data | Model field and template exist; `invitations.json` has **no `titleEnglish` values**. The detail page renders a blank italic line |
 
 ### 1.3 PLANNED (described, not built)
 
 | ID | Feature | Source |
 |---|---|---|
-| F-20 | SEO metadata: `<meta description>`, Open Graph, `favicon` (have ICO only), `robots.txt`, `sitemap.xml` | An early plan's mandatory checklist item 8 — listed as mandatory, **not implemented** |
 | F-21 | Image-failure fallback (`[error]` handler or placeholder) | not implemented; broken images show the native icon |
 | F-22 | Skeleton / loading states | not implemented; grids render only after observables emit |
 | F-23 | Error handling for failed JSON loads | not implemented |
 | F-24 | Real `404` page content | `404.html` is a copy of `index.html` — unknown routes show the home page |
-| F-25 | Noto Sans Bengali font loading via Google Fonts | `PROPOSED` in `UI_SPEC.md` |
+| F-25 | Noto Sans Bengali font loading via Google Fonts | **RESOLVED** (F-36) |
 | F-26 | Design-token consolidation (spacing, colour, type scale) | `PROPOSED` in `UI_SPEC.md` |
 
 ### 1.4 UNRESOLVED / BLOCKERS

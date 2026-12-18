@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -16,6 +16,7 @@ import { WhatsAppService } from '../../services/whats-app.service';
 import { InvitationCard, Category } from '../../models/invitation.model';
 import { OptimizedUrlPipe } from '../../shared/pipes/optimized-url.pipe';
 import { of } from 'rxjs';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-enquiry',
@@ -47,13 +48,14 @@ export class EnquiryComponent implements OnInit {
   categories: Category[] = [];
   categoryName: string = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private fb: FormBuilder,
-    private catalogueService: CatalogueService,
-    private whatsAppService: WhatsAppService,
-  ) {
+  private readonly seoService = inject(SeoService);
+  private readonly catalogueService = inject(CatalogueService);
+  private readonly whatsAppService = inject(WhatsAppService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+
+  constructor() {
     this.enquiryForm = this.fb.group({
       customerName: ['', [Validators.required, Validators.minLength(2)]],
       customerPhone: ['', [Validators.required, Validators.pattern(/^[0-9+\s-]{10,15}$/)]],
@@ -77,6 +79,11 @@ export class EnquiryComponent implements OnInit {
         if (card && this.categories.length > 0) {
           const cat = this.categories.find((c) => c.id === card.categoryId);
           this.categoryName = cat ? cat.name : card.categoryId;
+        }
+
+        // Set SEO meta tags for enquiry page (noindex)
+        if (card) {
+          this.seoService.setEnquiryMeta(card);
         }
       });
     }

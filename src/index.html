@@ -2,28 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Aamontron</title>
+    <title>Aamontron - Bengali & Indian Invitation Card Catalogue</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Bengali and Indian invitation card catalogue. Browse traditional and modern invitation designs for weddings, rice ceremonies, birthdays, and other occasions. View card designs with estimated prices and submit enquiries via WhatsApp."
+      content="Browse traditional and modern Bengali invitation cards for weddings, rice ceremonies, birthdays, and more. View designs with estimated prices and enquire via WhatsApp."
     />
     <meta name="google-site-verification" content="RSvY4yyCGIlyV4qdiyls4bEdjqGXpT7akWpyB8m9rfY" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://aamontron.github.io/" />
+
+    <!-- Performance: Preconnect to critical origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- Fonts: Load with display=swap to prevent FOIT -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" />
+    </noscript>
+
+    <!-- Material Icons -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    </noscript>
+
+    <!-- Open Graph / Facebook (fallback - overridden by SeoService) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Aamontron - Invitation Card Catalogue" />
     <meta property="og:description" content="Bengali and Indian invitation card catalogue. Browse traditional and modern invitation designs for weddings, rice ceremonies, birthdays, and other occasions. View card designs with estimated prices and submit enquiries via WhatsApp." />
     <meta property="og:url" content="https://aamontron.github.io/" />
     <meta property="og:site_name" content="Aamontron" />
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://aamontron.github.io/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Cards (fallback - overridden by SeoService) -->
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aamontron - Invitation Card Catalogue" />
     <meta name="twitter:description" content="Bengali and Indian invitation card catalogue. Browse traditional and modern invitation designs for weddings, rice ceremonies, birthdays, and other occasions. View card designs with estimated prices and submit enquiries via WhatsApp." />
     <meta name="twitter:image" content="https://aamontron.github.io/assets/og-image.jpg" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Speculation Rules for instant navigation (modern browsers) -->
+    <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "source": "document",
+          "where": {
+            "and": [
+              { "href_matches": "/catalogue" },
+              { "href_matches": "/card/*" }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <app-root></app-root>
