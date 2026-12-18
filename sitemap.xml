@@ -1,22 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9"
-      xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+      xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aamontron.github.io/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://aamontron.github.io/catalogue</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aamontron.github.io/testimonial</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-1</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aamontron.github.io/assets/images/cards/card-1-royal-wedding.jpeg</image:loc>
+      <image:title>Royal Ratnamala Wedding Card</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-2</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aamontron.github.io/assets/images/cards/card-2-rice-ceremony.jpeg</image:loc>
+      <image:title>Golden Ray Rice Ceremony Card</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-3</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aamontron.github.io/assets/images/cards/card-3-birthday.jpeg</image:loc>
+      <image:title>Kunjalata Floral Birthday Card</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-4</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aamontron.github.io/assets/images/cards/card-4-griha-pravesh.jpeg</image:loc>
+      <image:title>Mangalghat Griha Pravesh Card</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-5</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://aamontron.github.io/assets/images/cards/card-5-pohela-boishakh.jpeg</image:loc>
+      <image:title>Swarnali Pohela Boishakh Card</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aamontron.github.io/card/card-6</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80</image:loc>
+      <image:title>Golden Anniversary Card</image:title>
+    </image:image>
   </url>
 </urlset>
